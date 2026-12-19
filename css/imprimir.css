@@ -1,0 +1,58 @@
+@font-face { font-family: "Gloock"; src: url("../assets/fonts/gloock-400.woff2") format("woff2"); }
+@font-face { font-family: "Familjen"; src: url("../assets/fonts/familjen-500.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "Familjen"; src: url("../assets/fonts/familjen-700.woff2") format("woff2"); font-weight: 700; }
+:root { --dilema:#C2361F; --prefieres:#1D56B5; --loca:#9A6A00; --confiesa:#7B2D8B; --sobreti:#1C7350; --reto:#C24A12; --dorso:#C2361F; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #D8DFD4; color: #142320; font: 500 15px/1.45 "Familjen", system-ui, sans-serif; }
+svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.controles { max-width: 210mm; margin: 0 auto; padding: 20px 16px; display: grid; gap: 12px; }
+.controles h1 { margin: 0; font: 400 34px/1.05 "Gloock", serif; }
+.controles p { margin: 0; color: #4B5A55; max-width: 62ch; }
+.volver { color: #142320; font-weight: 700; }
+.fila { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.fila label { display: inline-flex; gap: 7px; align-items: center; min-height: 40px; }
+.fila input { accent-color: #142320; width: 18px; height: 18px; }
+#imprimir { justify-self: start; min-height: 50px; padding: 0 22px; border: 0; border-radius: 14px; background: #F2B33D; color: #1D1404; font: 700 16px "Familjen", sans-serif; cursor: pointer; }
+#imprimir:active { transform: scale(.97); }
+
+.hoja {
+  width: 210mm; height: 297mm; margin: 0 auto 10mm; background: #fff; position: relative;
+  display: grid; grid-template-columns: repeat(3, 63mm); grid-template-rows: repeat(3, 88mm);
+  justify-content: center; align-content: center;
+  box-shadow: 0 10px 30px -12px rgba(0,0,0,.35);
+  overflow: hidden;
+}
+@media screen and (max-width: 220mm) { .hoja { zoom: .45; } }
+.c { position: relative; width: 63mm; height: 88mm; padding: 4mm 4.2mm 3.6mm; display: grid; grid-template-rows: auto 1fr auto; color: #17191A; outline: .2mm dashed #c9c9c9; outline-offset: -.1mm; }
+.c::after { content: ""; position: absolute; inset: 2mm; border: .25mm solid color-mix(in srgb, var(--palo) 35%, transparent); border-radius: 2.5mm; pointer-events: none; }
+.esq { display: flex; gap: 2mm; align-items: center; color: var(--palo); }
+.esq.ab { justify-content: flex-end; }
+.esq.ab .ind { transform: rotate(180deg); }
+.ind { display: grid; justify-items: center; line-height: .9; }
+.num { font: 400 6.5mm/0.9 "Gloock", serif; }
+.esq svg { width: 4.4mm; height: 4.4mm; }
+.etq { display: grid; text-align: right; font-size: 2.6mm; line-height: 1.15; }
+.etq b { font-weight: 700; }
+.etq span { color: #5E625D; }
+.txt { align-self: center; margin: 0; font: 400 4.6mm/1.2 "Gloock", serif; text-wrap: pretty; }
+.txt.largo { font-size: 4mm; }
+.txt.muylargo { font-size: 3.55mm; }
+.ops { display: flex; gap: 1.6mm; margin-top: 2.5mm; flex-wrap: wrap; }
+.ops span { padding: .8mm 1.6mm; border: .25mm solid color-mix(in srgb, var(--palo) 50%, transparent); border-radius: 1.6mm; font: 700 2.6mm/1.2 "Familjen", sans-serif; }
+.cuerpo { display: grid; align-content: center; }
+.d { width: 63mm; height: 88mm; position: relative; outline: .2mm dashed #c9c9c9; outline-offset: -.1mm;
+  background: repeating-linear-gradient(45deg, transparent 0 2.6mm, rgba(255,240,230,.18) 2.6mm 2.9mm), repeating-linear-gradient(-45deg, transparent 0 2.6mm, rgba(255,240,230,.18) 2.6mm 2.9mm), var(--dorso);
+  display: grid; place-items: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.d::before { content: ""; position: absolute; inset: 2.5mm; border: .35mm solid rgba(255,240,230,.6); border-radius: 2.5mm; }
+.d .placa { width: 28mm; height: 28mm; border-radius: 6mm; background: #FBFAF6; display: grid; place-items: center; box-shadow: 0 0 0 1.5mm var(--dorso), 0 0 0 1.9mm rgba(255,240,230,.6); }
+.d img { width: 21mm; }
+.d .lema { position: absolute; bottom: 6mm; color: #fff5ec; font: 400 4mm "Gloock", serif; }
+.cuenta { font-variant-numeric: tabular-nums; }
+
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .controles { display: none; }
+  .hoja { margin: 0; box-shadow: none; zoom: 1 !important; break-after: page; }
+  .c, .d { outline-color: #bbb; }
+}

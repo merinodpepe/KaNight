@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aprieto · Pepe Flock</title>
+<meta name="description" content="Cartas para una cita: dilemas sin salida buena, ¿qué prefieres? absurdos y preguntas que dejan un silencio largo. Tienes que elegir y explicar por qué.">
+<meta name="theme-color" content="#0F1B1A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#E6EAE2" media="(prefers-color-scheme: light)">
+<meta property="og:title" content="Aprieto · cartas para una cita">
+<meta property="og:description" content="306 cartas que te ponen en un aprieto. Elige y explica por qué.">
+<meta property="og:image" content="assets/icon-512.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/gloock-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/familjen-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script>try{var t=localStorage.getItem('aprieto.tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Palos propios de cada categoría: trazo de 2, caja de 24 -->
+    <symbol id="palo-dilema" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M4 7h16M4 7l-2.5 6a3 3 0 0 0 5 0L4 7M20 7l-2.5 6a3 3 0 0 0 5 0L20 7"/></symbol>
+    <symbol id="palo-prefieres" viewBox="0 0 24 24"><path d="M12 21v-7M12 14 5 6M12 14l7-8M5 6V2M5 6H1M19 6V2M19 6h4"/></symbol>
+    <symbol id="palo-loca" viewBox="0 0 24 24"><path d="M12 12a1.5 1.5 0 1 1 1.5 1.5A3.5 3.5 0 1 1 17 10a5.5 5.5 0 1 1-5.5-5.5A7.5 7.5 0 1 1 4 12"/></symbol>
+    <symbol id="palo-confiesa" viewBox="0 0 24 24"><circle cx="8" cy="8" r="5"/><path d="M11.5 11.5 21 21M17 17l2.5-2.5M14.5 14.5 17 12"/></symbol>
+    <symbol id="palo-sobreti" viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="6" ry="7"/><path d="M12 16v6M9 22h6M9.5 6.5a3.5 3.5 0 0 1 3-1.5"/></symbol>
+    <symbol id="palo-reto" viewBox="0 0 24 24"><path d="M13.5 2 5 14h6l-1.5 8L19 10h-6z"/></symbol>
+    <symbol id="i-filtro" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+    <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-imprimir" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></symbol>
+    <symbol id="i-compartir" viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5M5 13v7h14v-7"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></symbol>
+  </defs>
+</svg>
+
+<div class="escenario" id="escenario">
+<header class="barra">
+  <a class="marca" href="./" aria-label="Aprieto, inicio">
+    <img src="assets/logo.svg" alt="" width="34" height="34">
+    <span class="marca-txt"><b>Aprieto</b><small>Pepe Flock</small></span>
+  </a>
+  <div class="modo" role="tablist" aria-label="Modo de juego">
+    <button role="tab" id="tab-libre" aria-selected="true">Libre</button>
+    <button role="tab" id="tab-cita" aria-selected="false">Cita</button>
+  </div>
+  <div class="acciones">
+    <button class="icono" id="btn-filtros" aria-label="Filtrar cartas" aria-haspopup="dialog"><svg><use href="#i-filtro"/></svg><span class="punto" id="filtro-activo" hidden></span></button>
+    <button class="icono" id="btn-tema" aria-label="Cambiar entre modo claro y oscuro"><svg><use href="#i-luna"/></svg></button>
+    <a class="icono solo-ancho" id="btn-imprimir" href="imprimir.html" aria-label="Imprimir cartas para recortar"><svg><use href="#i-imprimir"/></svg></a>
+  </div>
+</header>
+
+<section class="marcador" id="marcador" hidden aria-live="polite">
+  <div class="turno"><span class="turno-lbl">Le toca a</span> <b id="turno-nombre">—</b></div>
+  <div class="cifras">
+    <span><b id="m-cartas">0</b> hechas</span>
+    <span class="reloj"><svg><use href="#i-reloj"/></svg><b id="m-tiempo">0:00</b></span>
+    <span class="nivel-act" id="m-nivel">Suave</span>
+  </div>
+  <button class="texto" id="btn-terminar">Terminar</button>
+</section>
+
+<main class="mesa" id="mesa">
+  <div class="mazo" id="mazo" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="carta-hueco" id="hueco">
+    <!-- La carta la pinta app.js -->
+  </div>
+  <p class="pista" id="pista">Toca la carta para darle la vuelta. Desliza para pasar a la siguiente.</p>
+</main>
+
+<ul class="leyenda" aria-label="Los seis palos de la baraja">
+  <li style="--c:var(--dilema)"><svg><use href="#palo-dilema"/></svg>Dilema</li>
+  <li style="--c:var(--prefieres)"><svg><use href="#palo-prefieres"/></svg>¿Qué prefieres?</li>
+  <li style="--c:var(--loca)"><svg><use href="#palo-loca"/></svg>Situación loca</li>
+  <li style="--c:var(--confiesa)"><svg><use href="#palo-confiesa"/></svg>Confiesa</li>
+  <li style="--c:var(--sobreti)"><svg><use href="#palo-sobreti"/></svg>Sobre ti</li>
+  <li style="--c:var(--reto)"><svg><use href="#palo-reto"/></svg>Mini reto</li>
+  <li class="niveles">I suave · II medio · III fuerte</li>
+</ul>
+<nav class="mandos" aria-label="Controles de la carta">
+  <button class="btn sec" id="btn-paso"><span>Paso</span><small id="pase-info"></small></button>
+  <button class="btn sec redondo" id="btn-compartir" aria-label="Compartir esta carta"><svg><use href="#i-compartir"/></svg></button>
+  <button class="btn pri" id="btn-sig">Sacar carta</button>
+</nav>
+
+<footer class="pie">
+  <p>Cartas originales de Pepe Flock con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>. Código MIT. Sin cookies ni analítica. <a href="https://github.com/merinodpepe/KaNight">Código fuente</a>.</p>
+</footer>
+</div>
+
+<!-- Filtros -->
+<dialog class="hoja" id="dlg-filtros" aria-labelledby="t-filtros">
+  <form method="dialog">
+    <header><h2 id="t-filtros">Qué cartas salen</h2><button class="icono" value="cerrar" aria-label="Cerrar"><svg><use href="#i-cerrar"/></svg></button></header>
+    <fieldset><legend>Categorías</legend><div class="chips" id="chips-cat"></div></fieldset>
+    <fieldset><legend>Nivel de tensión</legend><div class="chips" id="chips-nivel"></div></fieldset>
+    <p class="cuenta" id="filtro-cuenta"></p>
+    <a class="enlace-imprimir" href="imprimir.html"><svg><use href="#i-imprimir"/></svg>Imprimir cartas para recortar (PDF)</a>
+    <footer><button class="btn sec" type="button" id="btn-reset-vistas">Olvidar cartas vistas</button><button class="btn pri" value="ok">Listo</button></footer>
+  </form>
+</dialog>
+
+<!-- Empezar modo cita -->
+<dialog class="hoja" id="dlg-cita" aria-labelledby="t-cita">
+  <form method="dialog" id="form-cita">
+    <header><h2 id="t-cita">Modo cita</h2><button class="icono" value="cerrar" aria-label="Cerrar"><svg><use href="#i-cerrar"/></svg></button></header>
+    <p class="intro">Turnos alternos. Empieza en suave y cada 8 cartas os propone subir el nivel. Pasar es gratis una vez; después, la otra persona elige tu siguiente categoría.</p>
+    <div class="nombres">
+      <label>Juega primero<input name="j1" autocomplete="off" maxlength="18" placeholder="Tu nombre"></label>
+      <label>Juega después<input name="j2" autocomplete="off" maxlength="18" placeholder="Su nombre"></label>
+    </div>
+    <footer><button class="btn pri" value="empezar">Barajar y empezar</button></footer>
+  </form>
+</dialog>
+
+<!-- Subir de nivel -->
+<dialog class="hoja centro" id="dlg-nivel" aria-labelledby="t-nivel">
+  <form method="dialog">
+    <h2 id="t-nivel">¿Subís el nivel?</h2>
+    <p id="nivel-txt">Lleváis 8 cartas. Si los dos queréis, pasáis a medio.</p>
+    <footer><button class="btn sec" value="no">Seguimos así</button><button class="btn pri" value="si">Los dos queremos</button></footer>
+  </form>
+</dialog>
+
+<!-- Elegir categoría como castigo -->
+<dialog class="hoja centro" id="dlg-castigo" aria-labelledby="t-castigo">
+  <form method="dialog">
+    <h2 id="t-castigo"><span id="castigo-quien">—</span> elige</h2>
+    <p>Ya has gastado el pase gratis. La otra persona decide de qué será tu siguiente carta.</p>
+    <div class="chips grande" id="chips-castigo"></div>
+  </form>
+</dialog>
+
+<!-- Voto en secreto -->
+<dialog class="hoja centro voto" id="dlg-voto" aria-labelledby="t-voto">
+  <div class="voto-paso" id="voto-paso"></div>
+</dialog>
+
+<!-- Cierre -->
+<dialog class="hoja centro" id="dlg-fin" aria-labelledby="t-fin">
+  <form method="dialog">
+    <h2 id="t-fin">Última carta</h2>
+    <p class="fin-pregunta">Cada uno dice una cosa que ha descubierto del otro esta noche y que no esperaba.</p>
+    <dl class="resumen" id="resumen"></dl>
+    <footer><button class="btn pri" value="ok">Hecho</button></footer>
+  </form>
+</dialog>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+
+
+<script src="js/app.js" type="module"></script>
+</body>
+</html>

@@ -308,3 +308,14 @@ Mi recomendación: **A**, con el modo oscuro de **B** (tapete de noche). Tiene m
 6. **Nombres de los niveles:** ¿«suave, medio y fuerte» tal cual o con nombres propios (por ejemplo «templado, aprieto, sin red»)?
 7. **Modo cita:** ¿el contador cuenta cartas, tiempo o puntos? ¿Pongo nombres de jugadores o solo «tú / la otra persona»?
 8. **Licencia:** ¿CC BY-NC-SA 4.0 para las cartas y MIT para el código te vale?
+
+---
+
+## Decisiones de la fase 2
+
+- **Nombre:** Pepe Flock: Aprieto. El repo y la URL siguen siendo `KaNight`. Símbolo de la casilla libre: un sargento de carpintero.
+- **Dirección visual:** naipe de barra con mesa de noche (A+B). Dorso rojo con celosía y la oveja en el centro, un palo dibujado para cada categoría, niveles en números romanos como en las esquinas de un naipe.
+- **Formato:** pantalla cuadrada (escenario 800 × 800 escalado), con maqueta fluida de reserva para el móvil.
+- **Paleta:** con la skill color-curator (plugin `frontend-design-pro` de buildwithclaude, modo sin navegador, base «Dark & Premium» ajustada a la mesa de noche y con contraste revisado).
+- **Tipografía:** Gloock para las cartas y Familjen Grotesk para la interfaz, alojadas en el repo.
+- **Revisión de derechos:** tres cartas que se parecían a preguntas concretas de Aron se reescribieron con otro planteamiento.
